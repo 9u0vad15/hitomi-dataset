@@ -8,53 +8,18 @@
   },
   "parts": [
     {
-      "first": "2026-11-08",
-      "last": "2026-11-14",
-      "path": "data/hitomi/2026/2026-11-w2.db",
-      "sha256": "b627ed22646d6262aa2593a65a5b88c85bc70c80338fe32858627b1dbe99af65",
-      "size": 2060288
-    },
-    {
-      "first": "2026-11-15",
-      "last": "2026-11-21",
-      "path": "data/hitomi/2026/2026-11-w3.db",
-      "sha256": "6159d8b7204a49b0414d8d99ae65c19e3d75f7b19e173442db56bcccd11fbb5f",
-      "size": 6582272
-    },
-    {
-      "first": "2026-11-22",
-      "last": "2026-11-28",
-      "path": "data/hitomi/2026/2026-11-w4.db",
-      "sha256": "9fe5515d373624bcc6a46f646aa653237a85935423003ac1ec7f159ea03a221c",
-      "size": 3944448
-    },
-    {
-      "first": "2026-11-29",
-      "last": "2026-11-29",
-      "path": "data/hitomi/2026/2026-11-29.db",
-      "sha256": "23dc2c5a71c459ceffefaf1570b48b324b86556130a2e7c5169133d3afe44d84",
-      "size": 557056
-    },
-    {
-      "first": "2026-11-30",
+      "first": "2026-11-01",
       "last": "2026-11-30",
-      "path": "data/hitomi/2026/2026-11-30-h03.db",
-      "sha256": "33da13029292f4e630f71be280f0127181735e9ed80f5cd61d069f6531ee4b56",
-      "size": 221184
+      "path": "data/hitomi/2026/2026-11.db",
+      "sha256": "dfae424a0b70a8781b7f0ba35c64bc5e3a60ab22902732e6d98b3d39ff7ab519",
+      "size": 13029376
     },
     {
-      "first": "2026-11-30",
-      "last": "2026-11-30",
-      "path": "data/hitomi/2026/2026-11-30-h09.db",
-      "sha256": "3723949aa93a9d77558b5a3e86b60af95222a8a6a1a5e2e8a622eef687103bac",
-      "size": 163840
-    },
-    {
-      "first": "2026-11-30",
-      "last": "2026-11-30",
-      "path": "data/hitomi/2026/2026-11-30-h17.db",
-      "sha256": "298ad19c7a27d48d3958d53d7a80b7c49bff752db70e1e8edc44e20bcf897179",
-      "size": 196608
+      "first": "2026-12-01",
+      "last": "2026-12-01",
+      "path": "data/hitomi/2026/2026-12-01-h01.db",
+      "sha256": "f56ba68d21fa89689da2c6a6fa5f3921d7eb389f0373f3f8e6e11f170becc287",
+      "size": 192512
     }
   ]
 }
