@@ -62,6 +62,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data manifest.json
           git diff --cached --quiet || git commit -m "data: ${{ steps.day.outputs.today }}T${{ steps.day.outputs.hour }}"
+          git pull --rebase
           git push
 
       - name: Upload state
@@ -82,3 +83,9 @@ jobs:
           if [ -n "$through" ] && [[ "${through:0:7}" < "${today:0:7}" ]]; then
             gh workflow run publish-base.yml --ref "$GITHUB_REF_NAME"
           fi
+
+      # Keeps the Actions list readable; failed runs stay for inspection.
+      - name: Delete earlier successful runs
+        run: |
+          gh run list --workflow daily.yml --limit 100 --json databaseId,conclusion --jq '.[] | select(.conclusion == "success") | .databaseId' |
+            while read -r id; do gh run delete "$id"; done
