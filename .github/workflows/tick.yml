@@ -40,8 +40,9 @@ jobs:
             gh workflow run daily.yml --ref "$GITHUB_REF_NAME"
           fi
 
-      # Keeps the Actions list readable; failed ticks stay.
+      # Keeps the Actions list readable; failed ticks stay. The conclusion is
+      # filtered here because GitHub's `--status success` listing omits some runs.
       - name: Delete earlier successful ticks
         run: |
-          gh run list --workflow tick.yml --status success --limit 100 --json databaseId --jq '.[].databaseId' |
+          gh run list --workflow tick.yml --limit 100 --json databaseId,conclusion --jq '.[] | select(.conclusion == "success") | .databaseId' |
             while read -r id; do gh run delete "$id"; done
