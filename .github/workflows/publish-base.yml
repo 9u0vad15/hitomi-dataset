@@ -1,8 +1,7 @@
 name: publish-base
 
+# Started by daily.yml after the first run of a month, or by hand.
 on:
-  schedule:
-    - cron: "47 2 1 * *" # monthly, the 1st 11:47 KST: between two daily runs, after the month merge
   workflow_dispatch:
 
 permissions:

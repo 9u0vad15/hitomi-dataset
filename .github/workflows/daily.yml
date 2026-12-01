@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -69,3 +70,15 @@ jobs:
           zstd -T0 -10 --rm work/state.db -o work/state.db.zst
           gh release upload state work/state.db.zst --clobber
           gh release delete-asset state state.db --yes || true
+
+      # GitHub drops most scheduled runs of this repository, so publish-base has
+      # no schedule: the first run of a month starts it (it waits in the same
+      # concurrency group until this run ends).
+      - name: Start publish-base when the base is from an earlier month
+        if: steps.day.outputs.skip != 'true'
+        run: |
+          through=$(jq -r .through base.json 2>/dev/null || true)
+          today="${{ steps.day.outputs.today }}"
+          if [ -n "$through" ] && [[ "${through:0:7}" < "${today:0:7}" ]]; then
+            gh workflow run publish-base.yml --ref "$GITHUB_REF_NAME"
+          fi

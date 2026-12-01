@@ -83,4 +83,4 @@ first replays the newer parts onto the state.
 3. Run the `daily` workflow once by hand (Actions → daily → Run workflow).
    Part dates and hours are KST.
 4. When the never-checked Forbidden backlog is done, run `publish-base` once;
-   after that it runs on the 1st of each month.
+   after that the first `daily` run of each month starts it.
