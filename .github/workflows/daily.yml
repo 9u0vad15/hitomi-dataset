@@ -1,6 +1,6 @@
 name: daily
 
-# Started by tick.yml once per 4-hour slot, or by hand.
+# Started every 4 hours by an external trigger (workflow dispatch API), or by hand.
 on:
   workflow_dispatch:
 
