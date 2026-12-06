@@ -76,6 +76,13 @@
       "path": "data/hitomi/2026/2026-12-06-h12.db",
       "sha256": "2884b69b5e1ffafbf9411f093a621e648dd87484338017c1bc372ce5a1ac1151",
       "size": 135168
+    },
+    {
+      "first": "2026-12-06",
+      "last": "2026-12-06",
+      "path": "data/hitomi/2026/2026-12-06-h16.db",
+      "sha256": "e91c5de510a0d3f245d369e0ad179470b5cb9ae7c92244f3368a8251aa492dd4",
+      "size": 147456
     }
   ]
 }
