@@ -30,80 +30,17 @@
     },
     {
       "first": "2026-12-15",
-      "last": "2026-12-15",
-      "path": "data/hitomi/2026/2026-12-15.db",
-      "sha256": "5b52a0e7d33d25e5bad9864127cd67dca2aabf0edb1c2db623efa683786b03b7",
-      "size": 212992
-    },
-    {
-      "first": "2026-12-16",
-      "last": "2026-12-16",
-      "path": "data/hitomi/2026/2026-12-16.db",
-      "sha256": "31d1a7052e8e7d6afa98592aee424b3618d1dfc26e871a22ea2bd87f0dacfb72",
-      "size": 225280
-    },
-    {
-      "first": "2026-12-17",
-      "last": "2026-12-17",
-      "path": "data/hitomi/2026/2026-12-17.db",
-      "sha256": "a1a56fc95695f1896eacfeca0dfd5b674aa66d58e262f1344b153090a44b73db",
-      "size": 196608
-    },
-    {
-      "first": "2026-12-18",
-      "last": "2026-12-18",
-      "path": "data/hitomi/2026/2026-12-18.db",
-      "sha256": "e7233f9bc85dc1d990189f17fb4554577547bae6a485645f97eea0bd71aa270f",
-      "size": 208896
-    },
-    {
-      "first": "2026-12-19",
-      "last": "2026-12-19",
-      "path": "data/hitomi/2026/2026-12-19.db",
-      "sha256": "83f6c3b07a2e782913c9d31d77575e59405b567647daba0d5aa2c0db934b548d",
-      "size": 258048
-    },
-    {
-      "first": "2026-12-20",
-      "last": "2026-12-20",
-      "path": "data/hitomi/2026/2026-12-20.db",
-      "sha256": "40de661c0e6231e7157210ebc85fef5db350165460a078a78771b6dace1bd6c2",
-      "size": 233472
-    },
-    {
-      "first": "2026-12-21",
       "last": "2026-12-21",
-      "path": "data/hitomi/2026/2026-12-21-h00.db",
-      "sha256": "6f97b5e31db07683feed500ede96678b466abad7fd7e4e8915e33dcd1009b9f2",
-      "size": 61440
+      "path": "data/hitomi/2026/2026-12-w3.db",
+      "sha256": "b5b92749f89f70066a5eea45258cc89d38a72ff2146341e68a23e9e595d33219",
+      "size": 1486848
     },
     {
-      "first": "2026-12-21",
-      "last": "2026-12-21",
-      "path": "data/hitomi/2026/2026-12-21-h04.db",
-      "sha256": "c0b221237913a8cce7ef8767b7e0f8d4caa4083273aa8e07fce5a3ceade8fcc8",
-      "size": 69632
-    },
-    {
-      "first": "2026-12-21",
-      "last": "2026-12-21",
-      "path": "data/hitomi/2026/2026-12-21-h08.db",
-      "sha256": "6c37dd9542952252eaae50ac5f3e9f12c7b0d6d3e341fbe674eadaa222b10ecd",
-      "size": 40960
-    },
-    {
-      "first": "2026-12-21",
-      "last": "2026-12-21",
-      "path": "data/hitomi/2026/2026-12-21-h12.db",
-      "sha256": "02c42a053f2fe8efb665c2defa8348b6c9ee01cc76dccc72adac3799f6560fd9",
-      "size": 57344
-    },
-    {
-      "first": "2026-12-21",
-      "last": "2026-12-21",
-      "path": "data/hitomi/2026/2026-12-21-h16.db",
-      "sha256": "90a653a676fbdc9d2870144ddd5ded40e33007c93bf4f9c8bcc1275dc9369596",
-      "size": 45056
+      "first": "2026-12-22",
+      "last": "2026-12-22",
+      "path": "data/hitomi/2026/2026-12-22-h00.db",
+      "sha256": "1c383d6d7dd64665766580f4dbf4010326d9d8cc410e3c67af0507a96b9c2711",
+      "size": 86016
     }
   ]
 }
