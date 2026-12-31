@@ -1,10 +1,10 @@
 {
   "base": {
-    "asset": "base-2026-12-03T20.db.zst",
+    "asset": "base-2027-01-01T00.db.zst",
     "release": "base",
-    "sha256": "6d2683a16ad01c8ffa086dab718eaeb5e49b6070139c1dfba8c8d1ff66680336",
-    "size": 468770816,
-    "through": "2026-12-03"
+    "sha256": "cc52619cf02a4bab18d7e25fd735642455c788288799f0ca129fcb048824ce5a",
+    "size": 474886144,
+    "through": "2027-01-01"
   },
   "parts": [
     {
