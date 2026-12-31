@@ -99,6 +99,21 @@ pub fn seed(conn: &Connection, app_db: &Path) -> Result<usize> {
     Ok(n?)
 }
 
+/// Import a client base snapshot. It has no check times: checked galleries get
+/// the oldest one (0), so never-checked ones still come first.
+pub fn import_base(conn: &Connection, base: &Path) -> Result<usize> {
+    conn.execute("ATTACH DATABASE ?1 AS base", [base.to_string_lossy()])?;
+    let n = conn.execute(
+        &format!(
+            "INSERT INTO main.galleries ({DATA_COLS}, checked_at)
+             SELECT {DATA_COLS}, CASE WHEN status = 0 THEN NULL ELSE 0 END FROM base.galleries"
+        ),
+        [],
+    );
+    conn.execute_batch("DETACH DATABASE base")?;
+    Ok(n?)
+}
+
 pub fn has_galleries(conn: &Connection) -> Result<bool> {
     Ok(conn.query_row("SELECT EXISTS (SELECT 1 FROM galleries)", [], |r| r.get(0))?)
 }
@@ -356,6 +371,25 @@ mod tests {
         // (Unknown 4 was stamped too, so it waits its turn).
         assert_eq!(verify_batch(&c, 2, 9).unwrap(), [1, 5, 4, 3, 2]);
         drop(c);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn base_round_trip() {
+        let (d, c) = db("base");
+        c.execute_batch(
+            "INSERT INTO galleries (id, kind, status, checked_at) VALUES
+               (1, 0, 1, 50), (2, 1, 0, NULL), (3, 1, 2, 10)",
+        )
+        .unwrap();
+        let base = d.join("base.db");
+        export_base(&c, &base).unwrap();
+        let restored = open(&d.join("restored.db")).unwrap();
+        assert_eq!(import_base(&restored, &base).unwrap(), 3);
+        assert_eq!(rows(&restored), rows(&c));
+        // Only the unchecked Forbidden gallery counts as never checked.
+        assert_eq!(verify_batch(&restored, 1, 9).unwrap(), [2]);
+        drop((c, restored));
         let _ = std::fs::remove_dir_all(&d);
     }
 

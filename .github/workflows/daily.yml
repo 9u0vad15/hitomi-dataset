@@ -43,11 +43,22 @@ jobs:
       - if: steps.day.outputs.skip != 'true'
         run: cargo build --release --locked
 
+      # Without any state asset, rebuild the state from the published base and
+      # parts (only the check times are lost). A failed lookup or download ends the job.
       - name: Download state
         if: steps.day.outputs.skip != 'true'
         run: |
-          gh release download state --pattern 'state.db*' --dir work
-          if [ -f work/state.db.zst ]; then zstd -d -f --rm work/state.db.zst -o work/state.db; fi
+          asset=$(gh release view state --json assets --jq '[.assets[] | select(.state == "uploaded")] | sort_by(.createdAt) | last | .name // empty')
+          if [ -n "$asset" ]; then
+            gh release download state --pattern "$asset" --dir work
+            zstd -d --rm "work/$asset" -o work/state.db
+          else
+            echo "::warning::no state asset; rebuilding from the base snapshot"
+            asset=$(jq -r .asset base.json)
+            gh release download base --pattern "$asset" --dir work
+            zstd -d --rm "work/$asset" -o work/base.db
+            ./target/release/hitomi-dataset restore --base work/base.db --state work/state.db --repo .
+          fi
 
       - name: Update
         if: steps.day.outputs.skip != 'true'
@@ -65,12 +76,17 @@ jobs:
           git pull --rebase
           git push
 
+      # Versioned asset: older ones are removed only after the new one is up, so a
+      # failed upload leaves the previous state in place.
       - name: Upload state
         if: steps.day.outputs.skip != 'true'
         run: |
-          zstd -T0 -10 --rm work/state.db -o work/state.db.zst
-          gh release upload state work/state.db.zst --clobber
-          gh release delete-asset state state.db --yes || true
+          asset="state-${{ steps.day.outputs.today }}T${{ steps.day.outputs.hour }}.db.zst"
+          zstd -T0 -10 --rm work/state.db -o "work/$asset"
+          gh release upload state "work/$asset"
+          gh release view state --json assets --jq '.assets[].name' | grep -vxF "$asset" | while read -r a; do
+            gh release delete-asset state "$a" --yes
+          done
 
       # GitHub drops most scheduled runs of this repository, so publish-base has
       # no schedule: the first run of a month starts it (it waits in the same

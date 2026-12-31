@@ -20,7 +20,7 @@ Releases:
 
 | tag | asset | content |
 |---|---|---|
-| `state` | `state.db.zst` | full working DB (adds `checked_at`); input/output of each run |
+| `state` | `state-YYYY-MM-DDThh.db.zst` | full working DB (adds `checked_at`); input/output of each run |
 | `base` | `base-YYYY-MM-DDThh.db.zst` | client snapshot taken on `base.json.through` (name in `base.json.asset`); republished monthly |
 
 ## Data
@@ -58,7 +58,10 @@ A run is named by the KST date and hour it starts at. Published parts are never
 rewritten: a run whose hour is not after the last published run fails; the
 workflow skips (as a success) an hour already published.
 If an earlier run pushed its part but failed to upload the state, the next run
-first replays the newer parts onto the state.
+first replays the newer parts onto the state. The previous state asset is
+deleted only after the new one is uploaded. If no state asset exists at all, the
+run rebuilds the state from the `base` release and the parts (`restore`); only
+the check times are lost, so the verification cycle starts over.
 
 1. nozomi listing → set `kind`; refuse a listing < 90% of the Normal count.
 2. Fetch galleries listed but missing (failures are retried next run).

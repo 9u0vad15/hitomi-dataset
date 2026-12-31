@@ -25,8 +25,10 @@ jobs:
 
       - name: Download state
         run: |
-          gh release download state --pattern 'state.db*' --dir work
-          if [ -f work/state.db.zst ]; then zstd -d -f --rm work/state.db.zst -o work/state.db; fi
+          asset=$(gh release view state --json assets --jq '[.assets[] | select(.state == "uploaded")] | sort_by(.createdAt) | last | .name // empty')
+          [ -n "$asset" ] || { echo "::error::no state asset; run daily first"; exit 1; }
+          gh release download state --pattern "$asset" --dir work
+          zstd -d --rm "work/$asset" -o work/state.db
 
       - name: Export base
         run: ./target/release/hitomi-dataset export-base --state work/state.db --out work/base.db --repo .

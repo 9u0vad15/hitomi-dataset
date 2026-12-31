@@ -57,6 +57,16 @@ enum Cmd {
         #[arg(long, default_value_t = 10_000)]
         rotate_budget: usize,
     },
+    /// Rebuild a lost state DB from the published base snapshot and parts.
+    Restore {
+        /// Decompressed asset named in base.json.
+        #[arg(long)]
+        base: PathBuf,
+        #[arg(long)]
+        state: PathBuf,
+        #[arg(long)]
+        repo: PathBuf,
+    },
     /// Write the client base snapshot and record it in base.json + manifest.json.
     ExportBase {
         #[arg(long)]
@@ -96,6 +106,7 @@ async fn main() -> Result<()> {
             )
             .await
         }
+        Cmd::Restore { base, state, repo } => restore(&base, &state, &repo),
         Cmd::ExportBase { state, out, repo } => export_base(&state, &out, &repo),
     }
 }
@@ -183,6 +194,24 @@ async fn daily(
     eprintln!("wrote {}", part.display());
     parts::compact(&parts_root, date)?;
     parts::write_manifest(repo)
+}
+
+fn restore(base: &Path, state_path: &Path, repo: &Path) -> Result<()> {
+    let record: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(repo.join("base.json"))?)?;
+    let through = record["through"].as_str().context("base.json: through")?;
+    let conn = state::open(state_path)?;
+    if state::has_galleries(&conn)? {
+        bail!("{} already has galleries", state_path.display());
+    }
+    let rows = state::import_base(&conn, base)?;
+    // A bare date sorts before every run of that day, so the whole day is replayed.
+    let parts_root = repo.join(parts::PARTS_DIR);
+    let n = parts::apply_after(&conn, &parts_root, Some(through))?;
+    let last_run = parts::latest(&parts_root)?.context("no published parts")?;
+    state::set_meta(&conn, "last_run", &last_run)?;
+    eprintln!("restored {rows} galleries through {through}, then {n} parts up to {last_run}");
+    Ok(())
 }
 
 fn export_base(state_path: &Path, out: &Path, repo: &Path) -> Result<()> {
